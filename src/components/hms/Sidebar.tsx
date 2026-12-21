@@ -33,10 +33,10 @@ export const Sidebar = () => {
       <div className="flex flex-col h-full">
         {/* Logo Area */}
         <div className="h-16 px-space-lg flex items-center gap-space-sm bg-inverse-surface">
-          <div className="h-8 w-8 bg-primary rounded-[0.5rem] flex items-center justify-center font-bold text-white">AH</div>
+          <img src="/md-logo.png" alt="MD Software logo" width={36} height={36} className="md-logo h-9 w-9 rounded-md shrink-0" />
           <div className="flex flex-col min-w-0">
-            <span className="font-headline-sm text-body-sm font-semibold tracking-tight text-white truncate leading-tight">SayanHealth HMS</span>
-            <span className="font-caption text-caption text-surface-dim/70 truncate">Metro Medical Ctr</span>
+            <span className="font-headline-sm text-body-sm font-semibold tracking-tight text-white truncate leading-tight">MD Software</span>
+            <span className="font-caption text-caption text-surface-dim/70 truncate">Medical Software</span>
           </div>
         </div>
 

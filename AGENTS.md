@@ -35,3 +35,5 @@ use the editor.
 - Design tokens from the source Tailwind config (Material-style colour names, `space-*` spacing, `headline-*`/`body-*`/`clinical-*` text sizes) are defined in `src/styles.css`. Why: the ported screens depend on those class names.
 - Icons are Material Symbols loaded by a `<link>` in the root head; an icon is a `<span className="material-symbols-outlined">name</span>`. Why: matches the source screens.
 - Screens still render built-in sample data; the Lovable Cloud tables mirror the source backend models and are staff-only. Migration status is tracked in `.lovable/migrate-external-project/ledger.json`.
+- The neumorphic/clay look is applied in `src/styles.css` under `.md-ui` (on `<body>`) by matching the classes the ported screens already use; change the look there, not per element. Why: one place restyles all 13 screens.
+- Colour themes are `html[data-theme]` blocks in `src/styles.css` that change the hue variables; the picker is `src/components/hms/ThemePicker.tsx` and the saved choice is applied by an inline head script in `__root.tsx`. Why: avoids a flash of the default theme.

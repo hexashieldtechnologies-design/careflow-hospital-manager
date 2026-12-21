@@ -29,7 +29,7 @@ export const Settings = () => {
             <div className="flex flex-col gap-space-lg">
               <h2 className="font-headline-md text-headline-sm text-on-surface font-semibold">Hospital Information</h2>
               <div className="grid grid-cols-2 gap-space-md">
-                {[['Hospital Name', 'SayanHealth Metro Medical Centre'], ['Registration Number', 'MH-HOSP-2018-4821'], ['Address', '42, Bandra West, Mumbai - 400050'], ['City / State', 'Mumbai, Maharashtra'], ['Phone', '+91-22-4000-5000'], ['Email', 'info@SayanHealth.com']].map(([label, value]) => (
+                {[['Hospital Name', 'MD Metro Medical Centre'], ['Registration Number', 'MH-HOSP-2018-4821'], ['Address', '42, Bandra West, Mumbai - 400050'], ['City / State', 'Mumbai, Maharashtra'], ['Phone', '+91-22-4000-5000'], ['Email', 'info@mdsoftware.com']].map(([label, value]) => (
                   <div key={label} className="flex flex-col gap-1">
                     <label className="font-headline-sm text-body-sm text-on-surface font-semibold">{label}</label>
                     <input defaultValue={value} className="h-10 px-space-md bg-surface-container-low rounded-lg font-body-sm text-body-sm text-on-surface focus:outline-hidden focus:ring-1 focus:ring-primary" />

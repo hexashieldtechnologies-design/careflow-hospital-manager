@@ -5,9 +5,9 @@ import { Radiology } from "@/features/radiology/Radiology";
 export const Route = createFileRoute("/radiology")({
   head: () => ({
     meta: [
-      { title: "Radiology — SayanHealth HMS" },
+      { title: "Radiology — MD Software" },
       { name: "description", content: "Imaging orders and reports for X-ray, CT, MRI and ultrasound." },
-      { property: "og:title", content: "Radiology — SayanHealth HMS" },
+      { property: "og:title", content: "Radiology — MD Software" },
       { property: "og:description", content: "Imaging orders and reports for X-ray, CT, MRI and ultrasound." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

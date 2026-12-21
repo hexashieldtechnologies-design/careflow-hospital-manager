@@ -83,19 +83,26 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "SayanHealth HMS" },
+      { title: "MD Software" },
       { name: "description", content: "Hospital management system for patients, appointments, wards, pharmacy, lab and billing." },
-            { property: "og:title", content: "SayanHealth HMS" },
+      { property: "og:title", content: "MD Software" },
       { property: "og:description", content: "Hospital management system for patients, appointments, wards, pharmacy, lab and billing." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+    ],
+    // Applies the saved colour theme before the page paints, so it never flashes the default.
+    scripts: [
+      {
+        children:
+          'try{var t=localStorage.getItem("md-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}',
+      },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -116,11 +123,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
-      <body className="bg-surface font-body-md text-body-md text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+      <body className="md-ui bg-surface font-body-md text-body-md text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
         {children}
         <Scripts />
       </body>
@@ -136,7 +143,7 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <div className="min-h-screen bg-surface font-body-md text-body-md text-on-surface antialiased">
         <Sidebar />
-        <div className="pl-60">
+        <div className="pl-66">
           <Header />
           <main className="relative pt-16 bg-surface min-h-screen">
             <div className="w-full px-space-xl py-space-xl">

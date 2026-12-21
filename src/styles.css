@@ -181,86 +181,162 @@
   --font-headline-lg: "Inter", sans-serif;
 }
 
+/*
+ * MD Software palette. Every colour derives from three hues, so a theme only changes
+ * --h (main), --h2 (accent) and --h3 (third); "midnight" also overrides lightness.
+ */
 :root {
+  --h: 252;
+  --h2: 185;
+  --h3: 285;
   --radius: 0.5rem;
-  --background: oklch(0.983 0.008 278.6);
-  --foreground: oklch(0.223 0.045 253.8);
-  --card: oklch(1.000 0.000 0.0);
-  --card-foreground: oklch(0.223 0.045 253.8);
-  --primary: oklch(0.446 0.131 251.3);
+
+  --surface: oklch(0.935 0.022 var(--h));
+  --surface-bright: oklch(0.96 0.016 var(--h));
+  --surface-container-lowest: oklch(0.95 0.019 var(--h));
+  --surface-container-low: oklch(0.915 0.026 var(--h));
+  --surface-container: oklch(0.895 0.03 var(--h));
+  --surface-container-high: oklch(0.875 0.034 var(--h));
+  --surface-container-highest: oklch(0.855 0.038 var(--h));
+  --surface-variant: oklch(0.855 0.038 var(--h));
+  --surface-dim: oklch(0.87 0.04 var(--h));
+  --on-surface: oklch(0.25 0.045 var(--h));
+  --on-background: oklch(0.25 0.045 var(--h));
+  --on-surface-variant: oklch(0.42 0.03 var(--h));
+  --outline: oklch(0.56 0.025 var(--h));
+  --outline-variant: oklch(0.8 0.03 var(--h));
+  --inverse-surface: oklch(0.3 0.06 var(--h));
+  --inverse-on-surface: oklch(0.96 0.02 var(--h));
+
+  --primary: oklch(0.5 0.15 var(--h));
+  --on-primary: oklch(1 0 0);
+  --primary-container: oklch(0.6 0.15 var(--h));
+  --on-primary-container: oklch(0.96 0.02 var(--h));
+  --primary-fixed: oklch(0.9 0.05 var(--h));
+  --primary-fixed-dim: oklch(0.82 0.09 var(--h));
+  --on-primary-fixed: oklch(0.23 0.07 var(--h));
+  --on-primary-fixed-variant: oklch(0.4 0.12 var(--h));
+  --inverse-primary: oklch(0.82 0.09 var(--h));
+  --surface-tint: oklch(0.5 0.15 var(--h));
+
+  --secondary: oklch(0.5 0.09 var(--h2));
+  --on-secondary: oklch(1 0 0);
+  --secondary-container: oklch(0.88 0.09 var(--h2));
+  --on-secondary-container: oklch(0.4 0.09 var(--h2));
+  --secondary-fixed: oklch(0.9 0.1 var(--h2));
+  --secondary-fixed-dim: oklch(0.81 0.1 var(--h2));
+  --on-secondary-fixed: oklch(0.22 0.04 var(--h2));
+  --on-secondary-fixed-variant: oklch(0.39 0.07 var(--h2));
+
+  --tertiary: oklch(0.48 0.13 var(--h3));
+  --on-tertiary: oklch(1 0 0);
+  --tertiary-container: oklch(0.56 0.12 var(--h3));
+  --on-tertiary-container: oklch(0.95 0.02 var(--h3));
+  --tertiary-fixed: oklch(0.91 0.04 var(--h3));
+  --tertiary-fixed-dim: oklch(0.83 0.09 var(--h3));
+  --on-tertiary-fixed: oklch(0.22 0.06 var(--h3));
+  --on-tertiary-fixed-variant: oklch(0.4 0.1 var(--h3));
+
+  --error: oklch(0.55 0.2 27);
+  --on-error: oklch(1 0 0);
+  --error-container: oklch(0.9 0.05 25);
+  --on-error-container: oklch(0.42 0.17 27);
+
+  /* shadcn names mapped onto the palette */
+  --background: var(--surface);
+  --foreground: var(--on-surface);
+  --card: var(--surface-container-lowest);
+  --card-foreground: var(--on-surface);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary-foreground: oklch(1.000 0.000 0.0);
-  --secondary: oklch(0.471 0.083 184.7);
-  --secondary-foreground: oklch(1.000 0.000 0.0);
-  --muted: oklch(0.967 0.016 266.3);
-  --muted-foreground: oklch(0.396 0.019 260.7);
-  --accent: oklch(0.947 0.025 263.3);
-  --accent-foreground: oklch(0.223 0.045 253.8);
-  --destructive: oklch(0.506 0.193 27.7);
-  --destructive-foreground: oklch(1.000 0.000 0.0);
-  --input: oklch(0.829 0.018 264.5);
-  --ring: oklch(0.446 0.131 251.3);
-  --sidebar: oklch(0.309 0.042 254.4);
-  --sidebar-foreground: oklch(0.957 0.020 264.5);
-  --sidebar-primary: oklch(0.533 0.145 251.9);
-  --sidebar-primary-foreground: oklch(1.000 0.000 0.0);
-  --sidebar-accent: oklch(0.914 0.040 258.8);
-  --sidebar-accent-foreground: oklch(0.223 0.045 253.8);
-  --sidebar-ring: oklch(0.446 0.131 251.3);
-  --chart-1: oklch(0.446 0.131 251.3);
-  --chart-2: oklch(0.471 0.083 184.7);
-  --chart-3: oklch(0.446 0.105 251.4);
-  --chart-4: oklch(0.506 0.193 27.7);
-  --chart-5: oklch(0.533 0.145 251.9);
-  --border: oklch(0.928 0.006 264.5);
-  --sidebar-border: oklch(0.928 0.006 264.5);
+  --primary-foreground: var(--on-primary);
+  --secondary-foreground: var(--on-secondary);
+  --muted: var(--surface-container-low);
+  --muted-foreground: var(--on-surface-variant);
+  --accent: var(--surface-container);
+  --accent-foreground: var(--on-surface);
+  --destructive: var(--error);
+  --destructive-foreground: var(--on-error);
+  --border: var(--surface-container-high);
+  --input: var(--outline-variant);
+  --ring: var(--primary);
+  --sidebar: var(--inverse-surface);
+  --sidebar-foreground: var(--inverse-on-surface);
+  --sidebar-primary: var(--primary-container);
+  --sidebar-primary-foreground: var(--on-primary);
+  --sidebar-accent: var(--surface-container-highest);
+  --sidebar-accent-foreground: var(--on-surface);
+  --sidebar-border: var(--surface-container-high);
+  --sidebar-ring: var(--primary);
+  --chart-1: var(--primary);
+  --chart-2: var(--secondary);
+  --chart-3: var(--tertiary);
+  --chart-4: var(--error);
+  --chart-5: var(--primary-container);
 
-  /* Clinical palette carried over from the original design system */
-  --on-tertiary-container: oklch(0.954 0.022 263.2);
-  --on-error: oklch(1.000 0.000 0.0);
-  --surface-bright: oklch(0.983 0.008 278.6);
-  --on-tertiary-fixed: oklch(0.223 0.063 249.9);
-  --on-secondary-fixed-variant: oklch(0.388 0.068 184.8);
-  --primary-container: oklch(0.533 0.145 251.9);
-  --on-tertiary-fixed-variant: oklch(0.398 0.106 249.4);
-  --on-primary-fixed: oklch(0.225 0.066 251.4);
-  --surface-dim: oklch(0.888 0.040 260.1);
-  --primary-fixed: oklch(0.913 0.042 261.7);
-  --tertiary-container: oklch(0.532 0.103 252.3);
-  --on-secondary: oklch(1.000 0.000 0.0);
-  --tertiary-fixed: oklch(0.914 0.042 258.4);
-  --on-secondary-container: oklch(0.487 0.086 185.1);
-  --secondary-fixed: oklch(0.901 0.103 184.8);
-  --secondary-fixed-dim: oklch(0.814 0.103 185.1);
-  --surface-tint: oklch(0.484 0.142 251.2);
-  --on-primary-fixed-variant: oklch(0.397 0.115 250.9);
-  --on-tertiary: oklch(1.000 0.000 0.0);
-  --inverse-surface: oklch(0.309 0.042 254.4);
-  --tertiary: oklch(0.446 0.105 251.4);
-  --tertiary-fixed-dim: oklch(0.826 0.088 255.5);
-  --on-error-container: oklch(0.417 0.170 27.4);
-  --surface: oklch(0.983 0.008 278.6);
-  --surface-container-lowest: oklch(1.000 0.000 0.0);
-  --on-surface: oklch(0.223 0.045 253.8);
-  --error-container: oklch(0.918 0.042 25.2);
-  --outline-variant: oklch(0.829 0.018 264.5);
-  --inverse-on-surface: oklch(0.957 0.020 264.5);
-  --outline: oklch(0.568 0.018 262.7);
-  --surface-container-highest: oklch(0.914 0.040 258.8);
-  --on-surface-variant: oklch(0.396 0.019 260.7);
-  --on-secondary-fixed: oklch(0.219 0.038 186.0);
-  --surface-container-low: oklch(0.967 0.016 266.3);
-  --secondary-container: oklch(0.892 0.103 184.7);
-  --surface-container: oklch(0.947 0.025 263.3);
-  --surface-variant: oklch(0.914 0.040 258.8);
-  --on-primary-container: oklch(0.952 0.023 266.9);
-  --on-primary: oklch(1.000 0.000 0.0);
-  --surface-container-high: oklch(0.931 0.033 261.0);
-  --primary-fixed-dim: oklch(0.828 0.087 257.2);
-  --inverse-primary: oklch(0.828 0.087 257.2);
-  --error: oklch(0.506 0.193 27.7);
-  --on-background: oklch(0.223 0.045 253.8);
+  /* Neumorphism / claymorphism light and shade */
+  --neu-light: oklch(1 0 0 / 0.95);
+  --neu-dark: oklch(0.7 0.06 var(--h) / 0.55);
+  --clay-gloss: oklch(1 0 0 / 0.55);
+  --clay-shade: oklch(0.3 0.08 var(--h) / 0.1);
+  --shadow-neu: 8px 8px 18px var(--neu-dark), -8px -8px 18px var(--neu-light);
+  --shadow-neu-sm: 4px 4px 9px var(--neu-dark), -4px -4px 9px var(--neu-light);
+  --shadow-neu-inset: inset 3px 3px 7px var(--neu-dark), inset -3px -3px 7px var(--neu-light);
+  --shadow-clay:
+    12px 12px 26px var(--neu-dark), -10px -10px 22px var(--neu-light),
+    inset 3px 3px 6px var(--clay-gloss), inset -4px -4px 8px var(--clay-shade);
+}
+
+html[data-theme="mint"] {
+  --h: 165;
+  --h2: 225;
+  --h3: 120;
+}
+
+html[data-theme="lavender"] {
+  --h: 300;
+  --h2: 350;
+  --h3: 255;
+}
+
+html[data-theme="peach"] {
+  --h: 45;
+  --h2: 15;
+  --h3: 350;
+}
+
+html[data-theme="midnight"] {
+  color-scheme: dark;
+  --h: 262;
+  --surface: oklch(0.27 0.03 var(--h));
+  --surface-bright: oklch(0.33 0.03 var(--h));
+  --surface-container-lowest: oklch(0.29 0.032 var(--h));
+  --surface-container-low: oklch(0.245 0.03 var(--h));
+  --surface-container: oklch(0.33 0.035 var(--h));
+  --surface-container-high: oklch(0.36 0.038 var(--h));
+  --surface-container-highest: oklch(0.4 0.04 var(--h));
+  --surface-variant: oklch(0.4 0.04 var(--h));
+  --on-surface: oklch(0.95 0.015 var(--h));
+  --on-background: oklch(0.95 0.015 var(--h));
+  --on-surface-variant: oklch(0.8 0.025 var(--h));
+  --outline: oklch(0.66 0.03 var(--h));
+  --outline-variant: oklch(0.45 0.035 var(--h));
+  --inverse-surface: oklch(0.2 0.035 var(--h));
+  --primary: oklch(0.62 0.16 var(--h));
+  --primary-container: oklch(0.55 0.16 var(--h));
+  --primary-fixed: oklch(0.42 0.1 var(--h));
+  --on-primary-fixed: oklch(0.97 0.01 var(--h));
+  --secondary: oklch(0.68 0.11 var(--h2));
+  --secondary-container: oklch(0.4 0.07 var(--h2));
+  --on-secondary-container: oklch(0.9 0.09 var(--h2));
+  --tertiary: oklch(0.72 0.12 var(--h3));
+  --error: oklch(0.66 0.19 27);
+  --error-container: oklch(0.38 0.1 27);
+  --on-error-container: oklch(0.92 0.05 27);
+  --neu-light: oklch(0.42 0.04 var(--h) / 0.55);
+  --neu-dark: oklch(0.1 0.03 var(--h) / 0.75);
+  --clay-gloss: oklch(1 0 0 / 0.08);
+  --clay-shade: oklch(0 0 0 / 0.25);
 }
 
 @layer base {
@@ -287,16 +363,166 @@
   display: none;
 }
 
-/* Dark mode from the original app: the whole page is inverted, images are flipped back. */
-html.dark-theme {
-  filter: invert(1) hue-rotate(180deg);
-  background-color: var(--on-surface);
+/*
+ * Neumorphism + claymorphism, applied to the ported screens by the classes they already use
+ * (inside .md-ui), so every screen picks the look up without editing each element.
+ */
+.md-ui [class~="bg-surface-container-lowest"]:is([class~="rounded-xl"], [class~="rounded-2xl"]) {
+  border-color: transparent;
+  box-shadow: var(--shadow-clay);
 }
 
-html.dark-theme img,
-html.dark-theme video,
-html.dark-theme .revert-dark {
-  filter: invert(1) hue-rotate(180deg);
+/* Dialogs float over a dimmed page, so they keep only the dark shadow */
+.md-ui [class~="bg-surface-container-lowest"][class~="shadow-2xl"] {
+  box-shadow:
+    0 30px 60px -20px oklch(0 0 0 / 0.55),
+    inset 3px 3px 6px var(--clay-gloss),
+    inset -4px -4px 8px var(--clay-shade);
+}
+
+.md-ui header {
+  background-color: color-mix(in oklab, var(--surface) 88%, transparent);
+  box-shadow: 0 8px 18px -8px var(--neu-dark);
+}
+
+.md-ui aside {
+  margin: 0.75rem;
+  height: calc(100% - 1.5rem);
+  border-radius: 1.75rem;
+  overflow: hidden;
+  box-shadow:
+    10px 10px 24px var(--neu-dark),
+    inset 3px 3px 6px oklch(1 0 0 / 0.16),
+    inset -4px -4px 10px oklch(0 0 0 / 0.3);
+}
+
+.md-ui aside nav a {
+  border-radius: 1rem;
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.md-ui aside nav a[class~="bg-primary-container"] {
+  border-left-width: 0;
+  box-shadow:
+    0 8px 16px -6px oklch(0 0 0 / 0.5),
+    inset 2px 2px 4px oklch(1 0 0 / 0.3),
+    inset -3px -3px 6px oklch(0 0 0 / 0.25);
+}
+
+/* Fields are pressed into the surface */
+.md-ui :is(input, select, textarea) {
+  border-color: transparent;
+  background-color: var(--surface);
+  box-shadow: var(--shadow-neu-inset);
+}
+
+.md-ui :is(input, select, textarea):focus {
+  box-shadow:
+    var(--shadow-neu-inset),
+    0 0 0 2px var(--primary);
+}
+
+/* Buttons are raised; they sink when pressed */
+.md-ui button {
+  border-color: transparent;
+  box-shadow: var(--shadow-neu-sm);
+  transition:
+    box-shadow 0.18s ease,
+    transform 0.18s ease,
+    background-color 0.18s ease,
+    opacity 0.18s ease;
+}
+
+.md-ui button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.md-ui button:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: var(--shadow-neu-inset);
+}
+
+.md-ui button:disabled {
+  box-shadow: none;
+}
+
+.md-ui button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Coloured buttons are puffy clay */
+.md-ui button:is([class~="bg-primary"], [class~="bg-secondary"], [class~="bg-error"], [class~="bg-tertiary"]) {
+  --clay: var(--primary);
+  box-shadow:
+    0 10px 18px -8px color-mix(in oklab, var(--clay) 70%, transparent),
+    4px 4px 10px var(--neu-dark),
+    inset 2px 3px 5px oklch(1 0 0 / 0.38),
+    inset -3px -4px 7px oklch(0 0 0 / 0.22);
+}
+
+.md-ui button[class~="bg-secondary"] {
+  --clay: var(--secondary);
+}
+
+.md-ui button[class~="bg-error"] {
+  --clay: var(--error);
+}
+
+.md-ui button[class~="bg-tertiary"] {
+  --clay: var(--tertiary);
+}
+
+.md-ui button:is([class~="bg-primary"], [class~="bg-secondary"], [class~="bg-error"], [class~="bg-tertiary"]):active:not(:disabled) {
+  box-shadow:
+    inset 4px 4px 9px oklch(0 0 0 / 0.35),
+    inset -2px -2px 5px oklch(1 0 0 / 0.2);
+}
+
+/* Small pills and badges get a soft clay lift */
+.md-ui span[class~="rounded-full"][class*="bg-"] {
+  box-shadow:
+    inset 1px 1px 2px var(--clay-gloss),
+    inset -1px -1px 3px var(--clay-shade);
+}
+
+.md-ui thead {
+  background-color: transparent;
+}
+
+/* Brand logo tile */
+.md-logo {
+  box-shadow:
+    4px 4px 10px oklch(0 0 0 / 0.35),
+    inset 1px 1px 2px oklch(1 0 0 / 0.3);
+}
+
+/* Theme picker swatches */
+.theme-swatch {
+  box-shadow: var(--shadow-neu-sm);
+}
+
+.theme-swatch[data-swatch="ocean"] {
+  background: linear-gradient(135deg, oklch(0.6 0.15 252), oklch(0.8 0.1 185));
+}
+
+.theme-swatch[data-swatch="mint"] {
+  background: linear-gradient(135deg, oklch(0.6 0.15 165), oklch(0.8 0.1 225));
+}
+
+.theme-swatch[data-swatch="lavender"] {
+  background: linear-gradient(135deg, oklch(0.6 0.15 300), oklch(0.8 0.1 350));
+}
+
+.theme-swatch[data-swatch="peach"] {
+  background: linear-gradient(135deg, oklch(0.68 0.15 45), oklch(0.8 0.1 15));
+}
+
+.theme-swatch[data-swatch="midnight"] {
+  background: linear-gradient(135deg, oklch(0.27 0.03 262), oklch(0.55 0.16 262));
 }
 
 @keyframes slideUp {
