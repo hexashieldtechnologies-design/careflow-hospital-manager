@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Imported from a React Router + Express/MongoDB repo. Screens live in `src/features/<area>/` and are mounted by thin route files in `src/routes/`; the shared sidebar/header shell is in `src/routes/__root.tsx`. Why: keeps the ported screens intact and routes file-based.
+- Design tokens from the source Tailwind config (Material-style colour names, `space-*` spacing, `headline-*`/`body-*`/`clinical-*` text sizes) are defined in `src/styles.css`. Why: the ported screens depend on those class names.
+- Icons are Material Symbols loaded by a `<link>` in the root head; an icon is a `<span className="material-symbols-outlined">name</span>`. Why: matches the source screens.
+- Screens still render built-in sample data; the Lovable Cloud tables mirror the source backend models and are staff-only. Migration status is tracked in `.lovable/migrate-external-project/ledger.json`.

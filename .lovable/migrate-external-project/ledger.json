@@ -1,0 +1,107 @@
+[
+  {
+    "capability": "code",
+    "source": "frontend/ (React 19 + Vite + React Router, 13 screens with built-in sample data)",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": "All 13 screens open in the preview; forms behave as in the source (sample data only)"
+  },
+  {
+    "capability": "schema",
+    "source": "backend/src/models (Mongoose: User, Patient, Appointment, Bed, Consultation, Invoice, LabOrder, Medicine)",
+    "outcome": "migrate",
+    "status": "migrated",
+    "next_action": "Tables exist in Lovable Cloud; not yet read by any screen because the source screens used built-in sample data"
+  },
+  {
+    "capability": "records",
+    "source": "MongoDB (in-memory by default; no export in repository)",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "User supplies CSV/JSON exports of each collection if a real MongoDB was used"
+  },
+  {
+    "capability": "auth identities",
+    "source": "backend JWT login with bcrypt passwords in User collection",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Add staff sign-in with Lovable Cloud; import users (email, original id, role) once exported; users set a new password on first visit"
+  },
+  {
+    "capability": "authorization",
+    "source": "backend role middleware (SuperAdmin, Admin, Doctor, Nurse, Receptionist, Pharmacist, LabTech, Accountant, Patient)",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Roles table and access rules exist; verify once staff sign-in is added"
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "none detected (photoUrl field only)",
+    "outcome": "not applicable",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "external providers",
+    "source": "firebase-admin dependency, disabled stub (firebaseEnabled = false)",
+    "outcome": "drop (unused in source)",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "public endpoints",
+    "source": "Express REST API /api/v1/* \u2014 not called by the source frontend",
+    "outcome": "replace with Lovable Cloud data access when screens are connected",
+    "status": "pending",
+    "next_action": "Connect screens to stored data; no known external callers"
+  },
+  {
+    "capability": "callbacks",
+    "source": "none detected",
+    "outcome": "not applicable",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "webhooks",
+    "source": "none detected",
+    "outcome": "not applicable",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "schedules",
+    "source": "none detected",
+    "outcome": "not applicable",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "realtime",
+    "source": "socket.io server logging connections only; frontend never connects",
+    "outcome": "drop (unused in source)",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "secrets",
+    "source": "backend/.env committed to the repository (MONGO_URI, JWT secrets) \u2014 values not read or copied",
+    "outcome": "not carried over; replaced by Lovable Cloud",
+    "status": "verified",
+    "next_action": "User should treat any real values in that file as exposed and change them"
+  },
+  {
+    "capability": "cutover",
+    "source": "none (no deployed URL known)",
+    "outcome": "not applicable",
+    "status": "pending",
+    "next_action": "Publish when ready"
+  },
+  {
+    "capability": "verification",
+    "source": "-",
+    "outcome": "-",
+    "status": "partial",
+    "next_action": "Screens verified in browser; sign-in, stored-data reads/writes and user import not yet verifiable"
+  }
+]

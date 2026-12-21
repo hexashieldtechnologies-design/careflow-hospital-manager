@@ -10,33 +10,206 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppointmentsRouteImport } from './routes/appointments'
+import { Route as BillingRouteImport } from './routes/billing'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as EmrRouteImport } from './routes/emr'
+import { Route as IpdWardsRouteImport } from './routes/ipd-wards'
+import { Route as LaboratoryRouteImport } from './routes/laboratory'
+import { Route as OpdConsoleRouteImport } from './routes/opd-console'
+import { Route as PatientsRouteImport } from './routes/patients'
+import { Route as PharmacyRouteImport } from './routes/pharmacy'
+import { Route as RadiologyRouteImport } from './routes/radiology'
+import { Route as ReportsRouteImport } from './routes/reports'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as StaffRouteImport } from './routes/staff'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppointmentsRoute = AppointmentsRouteImport.update({
+  id: '/appointments',
+  path: '/appointments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BillingRoute = BillingRouteImport.update({
+  id: '/billing',
+  path: '/billing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EmrRoute = EmrRouteImport.update({
+  id: '/emr',
+  path: '/emr',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IpdWardsRoute = IpdWardsRouteImport.update({
+  id: '/ipd-wards',
+  path: '/ipd-wards',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LaboratoryRoute = LaboratoryRouteImport.update({
+  id: '/laboratory',
+  path: '/laboratory',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OpdConsoleRoute = OpdConsoleRouteImport.update({
+  id: '/opd-console',
+  path: '/opd-console',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PatientsRoute = PatientsRouteImport.update({
+  id: '/patients',
+  path: '/patients',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PharmacyRoute = PharmacyRouteImport.update({
+  id: '/pharmacy',
+  path: '/pharmacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RadiologyRoute = RadiologyRouteImport.update({
+  id: '/radiology',
+  path: '/radiology',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportsRoute = ReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaffRoute = StaffRouteImport.update({
+  id: '/staff',
+  path: '/staff',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/appointments': typeof AppointmentsRoute
+  '/billing': typeof BillingRoute
+  '/dashboard': typeof DashboardRoute
+  '/emr': typeof EmrRoute
+  '/ipd-wards': typeof IpdWardsRoute
+  '/laboratory': typeof LaboratoryRoute
+  '/opd-console': typeof OpdConsoleRoute
+  '/patients': typeof PatientsRoute
+  '/pharmacy': typeof PharmacyRoute
+  '/radiology': typeof RadiologyRoute
+  '/reports': typeof ReportsRoute
+  '/settings': typeof SettingsRoute
+  '/staff': typeof StaffRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/appointments': typeof AppointmentsRoute
+  '/billing': typeof BillingRoute
+  '/dashboard': typeof DashboardRoute
+  '/emr': typeof EmrRoute
+  '/ipd-wards': typeof IpdWardsRoute
+  '/laboratory': typeof LaboratoryRoute
+  '/opd-console': typeof OpdConsoleRoute
+  '/patients': typeof PatientsRoute
+  '/pharmacy': typeof PharmacyRoute
+  '/radiology': typeof RadiologyRoute
+  '/reports': typeof ReportsRoute
+  '/settings': typeof SettingsRoute
+  '/staff': typeof StaffRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/appointments': typeof AppointmentsRoute
+  '/billing': typeof BillingRoute
+  '/dashboard': typeof DashboardRoute
+  '/emr': typeof EmrRoute
+  '/ipd-wards': typeof IpdWardsRoute
+  '/laboratory': typeof LaboratoryRoute
+  '/opd-console': typeof OpdConsoleRoute
+  '/patients': typeof PatientsRoute
+  '/pharmacy': typeof PharmacyRoute
+  '/radiology': typeof RadiologyRoute
+  '/reports': typeof ReportsRoute
+  '/settings': typeof SettingsRoute
+  '/staff': typeof StaffRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/appointments'
+    | '/billing'
+    | '/dashboard'
+    | '/emr'
+    | '/ipd-wards'
+    | '/laboratory'
+    | '/opd-console'
+    | '/patients'
+    | '/pharmacy'
+    | '/radiology'
+    | '/reports'
+    | '/settings'
+    | '/staff'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/appointments'
+    | '/billing'
+    | '/dashboard'
+    | '/emr'
+    | '/ipd-wards'
+    | '/laboratory'
+    | '/opd-console'
+    | '/patients'
+    | '/pharmacy'
+    | '/radiology'
+    | '/reports'
+    | '/settings'
+    | '/staff'
+  id:
+    | '__root__'
+    | '/'
+    | '/appointments'
+    | '/billing'
+    | '/dashboard'
+    | '/emr'
+    | '/ipd-wards'
+    | '/laboratory'
+    | '/opd-console'
+    | '/patients'
+    | '/pharmacy'
+    | '/radiology'
+    | '/reports'
+    | '/settings'
+    | '/staff'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AppointmentsRoute: typeof AppointmentsRoute
+  BillingRoute: typeof BillingRoute
+  DashboardRoute: typeof DashboardRoute
+  EmrRoute: typeof EmrRoute
+  IpdWardsRoute: typeof IpdWardsRoute
+  LaboratoryRoute: typeof LaboratoryRoute
+  OpdConsoleRoute: typeof OpdConsoleRoute
+  PatientsRoute: typeof PatientsRoute
+  PharmacyRoute: typeof PharmacyRoute
+  RadiologyRoute: typeof RadiologyRoute
+  ReportsRoute: typeof ReportsRoute
+  SettingsRoute: typeof SettingsRoute
+  StaffRoute: typeof StaffRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +221,115 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/appointments': {
+      id: '/appointments'
+      path: '/appointments'
+      fullPath: '/appointments'
+      preLoaderRoute: typeof AppointmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/billing': {
+      id: '/billing'
+      path: '/billing'
+      fullPath: '/billing'
+      preLoaderRoute: typeof BillingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/emr': {
+      id: '/emr'
+      path: '/emr'
+      fullPath: '/emr'
+      preLoaderRoute: typeof EmrRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ipd-wards': {
+      id: '/ipd-wards'
+      path: '/ipd-wards'
+      fullPath: '/ipd-wards'
+      preLoaderRoute: typeof IpdWardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/laboratory': {
+      id: '/laboratory'
+      path: '/laboratory'
+      fullPath: '/laboratory'
+      preLoaderRoute: typeof LaboratoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/opd-console': {
+      id: '/opd-console'
+      path: '/opd-console'
+      fullPath: '/opd-console'
+      preLoaderRoute: typeof OpdConsoleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/patients': {
+      id: '/patients'
+      path: '/patients'
+      fullPath: '/patients'
+      preLoaderRoute: typeof PatientsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pharmacy': {
+      id: '/pharmacy'
+      path: '/pharmacy'
+      fullPath: '/pharmacy'
+      preLoaderRoute: typeof PharmacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/radiology': {
+      id: '/radiology'
+      path: '/radiology'
+      fullPath: '/radiology'
+      preLoaderRoute: typeof RadiologyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reports': {
+      id: '/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof ReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff': {
+      id: '/staff'
+      path: '/staff'
+      fullPath: '/staff'
+      preLoaderRoute: typeof StaffRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AppointmentsRoute: AppointmentsRoute,
+  BillingRoute: BillingRoute,
+  DashboardRoute: DashboardRoute,
+  EmrRoute: EmrRoute,
+  IpdWardsRoute: IpdWardsRoute,
+  LaboratoryRoute: LaboratoryRoute,
+  OpdConsoleRoute: OpdConsoleRoute,
+  PatientsRoute: PatientsRoute,
+  PharmacyRoute: PharmacyRoute,
+  RadiologyRoute: RadiologyRoute,
+  ReportsRoute: ReportsRoute,
+  SettingsRoute: SettingsRoute,
+  StaffRoute: StaffRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
